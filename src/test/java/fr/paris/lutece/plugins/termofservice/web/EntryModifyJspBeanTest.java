@@ -38,6 +38,8 @@ import org.junit.jupiter.api.Test;
 import fr.paris.lutece.plugins.termofservice.business.Entry;
 import fr.paris.lutece.plugins.termofservice.business.EntryHome;
 import fr.paris.lutece.portal.business.user.AdminUser;
+import fr.paris.lutece.portal.service.admin.AdminUserService;
+import fr.paris.lutece.portal.service.i18n.I18nService;
 import fr.paris.lutece.portal.service.security.SecurityTokenService;
 import fr.paris.lutece.portal.util.mvc.binding.BindingErrorImpl;
 import fr.paris.lutece.portal.util.mvc.binding.BindingResultImpl;
@@ -141,7 +143,9 @@ public class EntryModifyJspBeanTest extends LuteceTestCase
         String strHtml = _instance.doCreateEntry( entryPosted, bindingResult, request );
 
         assertFalse( strHtml.contains( "Error converting" ), strHtml );
-        // The message key, localized with the admin page
-        assertTrue( strHtml.contains( "termofservice.validation.entry.Version.notNumber" ) || strHtml.contains( "whole number" ), strHtml );
+        // The message key, localized in the language of the admin page
+        String strMessage = I18nService.getLocalizedString( "termofservice.validation.entry.Version.notNumber", AdminUserService.getLocale( request ) );
+        assertFalse( strMessage.isEmpty( ) );
+        assertTrue( strHtml.contains( strMessage ), strHtml );
     }
 }
