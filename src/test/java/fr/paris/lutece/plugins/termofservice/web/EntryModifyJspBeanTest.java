@@ -139,6 +139,8 @@ public class EntryModifyJspBeanTest extends LuteceTestCase
         entryPosted.setText( "<p>version</p>" );
         MockHttpServletRequest request = new MockHttpServletRequest( );
         AdminUserUtils.registerAdminUserWithRight( request, new AdminUser( ), RIGHT );
+        // the bean is request scoped: initialize it (user, locale of the messages) in this test, never rely on a previous test
+        _instance.init( request, RIGHT );
 
         String strHtml = _instance.doCreateEntry( entryPosted, bindingResult, request );
 
